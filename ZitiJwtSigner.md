@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| API version | `alialjaffer.com/v1alpha1` |
+| API version | `ziti.alialjaffer.com/v1alpha1` |
 | Scope | Cluster |
 | Short name | `ztjwt` |
 | Category | `ziti` |
@@ -65,7 +65,7 @@ Conditions and their reasons are listed in [Conditions and reasons](Conditions-a
 ## Example
 
 ```yaml
-apiVersion: alialjaffer.com/v1alpha1
+apiVersion: ziti.alialjaffer.com/v1alpha1
 kind: ZitiJwtSigner
 metadata:
   name: k8s
