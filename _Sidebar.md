@@ -1,0 +1,39 @@
+**[Home](Home)**
+
+**Get started**
+- [Installation](Installation)
+- [Your first app](Your-First-App)
+- [Role scope](Role-Scope)
+- [Existing Ziti resources](Existing-Resources)
+- [Service account tokens](Service-Account-Tokens)
+- [cert-manager CA](cert-manager-CA)
+- [Full control (one resource per Ziti object)](Full-Control)
+- [Edge routers](Edge-Routers)
+
+**Resource reference**
+- [ZitiConnection](ZitiConnection)
+- [ZitiApp](ZitiApp)
+- [ZitiIdentity](ZitiIdentity)
+- [ZitiAccessPolicy](ZitiAccessPolicy)
+- [ZitiJwtSigner](ZitiJwtSigner)
+- [ZitiCA](ZitiCA)
+- [ZitiRouter](ZitiRouter)
+- [ZitiConfig](ZitiConfig)
+- [ZitiService](ZitiService)
+- [ZitiServicePolicy](ZitiServicePolicy)
+- [ZitiEdgeRouterPolicy](ZitiEdgeRouterPolicy)
+- [ZitiServiceEdgeRouterPolicy](ZitiServiceEdgeRouterPolicy)
+- [ZitiTerminator](ZitiTerminator)
+
+**Run it**
+- [Conditions and reasons](Conditions-and-Reasons)
+- [Operations](Operations)
+- [Audit a network](Audit)
+- [Uninstall](Uninstall)
+- [Compatibility](Compatibility)
+
+**More**
+- [Interop with ziti-k8s-agent](Interop-with-ziti-k8s-agent)
+- [Design decisions](ADR-0001-Build-or-contribute)
+- [Contributing](Contributing)
+- [Security](Security)
