@@ -3,6 +3,7 @@
 **Get started**
 - [Installation](Installation)
 - [Your first app](Your-First-App)
+- [CA bundle](CA-Bundle)
 - [Role scope](Role-Scope)
 - [Existing Ziti resources](Existing-Resources)
 - [Service account tokens](Service-Account-Tokens)
