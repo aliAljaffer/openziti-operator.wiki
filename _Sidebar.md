@@ -10,6 +10,9 @@
 - [cert-manager CA](cert-manager-CA)
 - [Full control (one resource per Ziti object)](Full-Control)
 - [Edge routers](Edge-Routers)
+- [Sidecar tunneler](Sidecar-Tunneler)
+- [Expose an Ingress](Ingress)
+- [Port forward](Port-Forward)
 
 **Resource reference**
 - [ZitiConnection](ZitiConnection)

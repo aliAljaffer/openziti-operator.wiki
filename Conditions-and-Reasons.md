@@ -22,6 +22,7 @@ kubectl get ztapp billing -o jsonpath='{range .status.conditions[*]}{.type}={.st
 | `ZitiIdentity` | `Synced` | The identity exists and matches the spec. |
 | | `Ready` | The identity is enrolled and its certificate is valid. |
 | | `CertificateValid` | The certificate has more than 30 days left. Present once the identity is enrolled. |
+| | `SessionsObserved` | The operator read the controller's active session list. `status.activeSessions`, `status.connectedServices`, and `status.connectedRouters` summarize it. |
 | `ZitiJwtSigner` | `Synced` | The signer (and its auth policy) exist and match. |
 | | `Ready` | Same as `Synced`. |
 | `ZitiConfig`, `ZitiService`, `ZitiServicePolicy`, `ZitiEdgeRouterPolicy`, `ZitiServiceEdgeRouterPolicy`, `ZitiTerminator` | `Synced` | The Ziti object exists and matches the spec. |
@@ -36,6 +37,12 @@ kubectl get ztapp billing -o jsonpath='{range .status.conditions[*]}{.type}={.st
 | `ZitiCA` | `Synced` | The CA is registered in Ziti and matches the spec. |
 | | `Verified` | Ziti accepted the proof that you control the CA. |
 | | `Ready` | Same as `Verified`. |
+| `ZitiSidecar` | `IdentityReady` | The `ZitiIdentity` has an `identity.json` for the tunneler to use. |
+| | `Synced` | The patch matches the spec. |
+| | `Ready` | `IdentityReady`, and the patch is written when `manifestSecretRef` is set. |
+| `ZitiPortForward` | `IdentityReady` | The referenced identity is enrolled and its identity file exists. |
+| | `Workload` | The proxy Deployment has a ready replica. |
+| | `Ready` | The identity is ready and the proxy listener is ready. |
 | `ZitiAccessPolicy` | `Synced` | The Dial policy (and the edge router policy) exist and match. |
 | | `Ready` | The Dial policy selects at least one identity and one service. |
 
@@ -100,6 +107,8 @@ The operator did not finish writing to Ziti. Nothing more is written until the c
 | `DeploymentUnavailable` | `ZitiRouter` `Workload` | The router pod has no ready replica. Look at the pod in `spec.deployment.namespace`. |
 | `ControllerVersionUnknown` | `ZitiRouter` `Workload` | The `ZitiConnection` has not reported a controller version, so the router image cannot be chosen. Set `spec.deployment.image`, or wait for the connection. |
 | `StorageClassLocked` | `ZitiRouter` `Workload` | The volume claim was created with another storage class and a bound claim cannot change. Delete the claim, or set `storageClassName` to the class it already has. |
+| `IdentityNotEnrolled` | `ZitiSidecar` or `ZitiPortForward` | The referenced `ZitiIdentity` has no enrolled `identity.json` yet. Wait for enrollment or use an identity with operator enrollment. |
+| `QueryFailed` | `ZitiIdentity` `SessionsObserved` | The operator could not read the controller's session list. Identity readiness is not affected; the session summary is cleared. |
 
 ## Events
 
@@ -114,4 +123,4 @@ The operator did not finish writing to Ziti. Nothing more is written until the c
 | `CertificateRenewed`, `RenewalFailed`, `CertificateExpiring` | Certificate lifecycle. |
 | `IdentityFileLost` | See above. |
 | `DeleteBlocked` | The operator cannot reach Ziti, so the resource cannot finish deleting. |
-| `AppConflict`, `InvalidAnnotations`, `Unexposed` | A Kubernetes Service with `ziti.alialjaffer.com/expose`. |
+| `AppConflict`, `InvalidAnnotations`, `Unexposed` | A Kubernetes Service or Ingress with `ziti.alialjaffer.com/expose`. |
