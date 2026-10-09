@@ -39,5 +39,6 @@
 **More**
 - [Interop with ziti-k8s-agent](Interop-with-ziti-k8s-agent)
 - [Design decisions](ADR-0001-Build-or-contribute)
+- [Service write access](ADR-0003-Service-write-access)
 - [Contributing](Contributing)
 - [Security](Security)
