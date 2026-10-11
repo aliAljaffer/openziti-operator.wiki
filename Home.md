@@ -116,7 +116,7 @@ kubectl explain ztapp.spec     # field help, also for nested fields
 - [Role scope](Role-Scope), [Existing Ziti resources](Existing-Resources)
 - [Edge routers](Edge-Routers), [Full control](Full-Control)
 - [Sidecar tunneler](Sidecar-Tunneler), [Log in with a service account token](Service-Account-Tokens), [Use a cert-manager CA](cert-manager-CA)
-- [Conditions and reasons](Conditions-and-Reasons), [Audit a network](Audit), [Operations](Operations)
+- [Conditions and reasons](Conditions-and-Reasons), [Audit a network](Audit), [Operations](Operations), [Serve plain and TLS ports](Serve-Plain-and-TLS-Ports)
 - [Compatibility](Compatibility), [Interop with ziti-k8s-agent](Interop-with-ziti-k8s-agent)
 - Reference for every kind: [ZitiConnection](ZitiConnection), [ZitiApp](ZitiApp), [ZitiIdentity](ZitiIdentity), [ZitiAccessPolicy](ZitiAccessPolicy), [ZitiRouter](ZitiRouter), [ZitiCA](ZitiCA), [ZitiJwtSigner](ZitiJwtSigner), [ZitiTerminator](ZitiTerminator)
 

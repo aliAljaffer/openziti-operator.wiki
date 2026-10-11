@@ -13,6 +13,7 @@
 - [Sidecar tunneler](Sidecar-Tunneler)
 - [Expose an Ingress](Ingress)
 - [Port forward](Port-Forward)
+- [Serve plain and TLS ports](Serve-Plain-and-TLS-Ports)
 
 **Resource reference**
 - [ZitiConnection](ZitiConnection)
