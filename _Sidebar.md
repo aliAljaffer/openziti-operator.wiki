@@ -32,6 +32,7 @@
 
 **Run it**
 - [Conditions and reasons](Conditions-and-Reasons)
+- [Validation](Validation)
 - [Operations](Operations)
 - [Audit a network](Audit)
 - [Uninstall](Uninstall)

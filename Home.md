@@ -12,7 +12,7 @@ It drives the Ziti Edge Management API. It does not install or run the Ziti cont
 
 This is an independent community project. It is not an official OpenZiti or NetFoundry product.
 
-**Status:** `v0.2.0`, API `v1alpha1`. Tested with Ziti controller and router v2.0.4 and Kubernetes v1.36. See [Compatibility](Compatibility).
+**Status:** `v0.3.0`, API `v1alpha1`. Tested with Ziti controller and router v2.0.4 and Kubernetes v1.36. See [Compatibility](Compatibility).
 
 ## What it does for you
 
@@ -41,7 +41,7 @@ kubectl -n ziti-operator-system create configmap ziti-root-ca --from-file=ca.crt
 kubectl -n ziti-operator-system create secret generic ziti-operator-credential \
   --from-literal=username=<user> --from-literal=password=<password>
 
-helm install ziti-operator oci://ghcr.io/alialjaffer/charts/ziti-operator --version 0.2.0 -n ziti-operator-system \
+helm install ziti-operator oci://ghcr.io/alialjaffer/charts/ziti-operator --version 0.3.0 -n ziti-operator-system \
   --set connection.create=true \
   --set connection.managementUrl=https://<controller>/edge/management/v1 \
   --set 'connection.hostingRouters={<router>}' \
@@ -108,6 +108,7 @@ kubectl explain ztapp.spec     # field help, also for nested fields
 - `Adopt` updates only the fields your resource sets. `Observe` never writes.
 - Deleting a resource deletes its Ziti entities. Use `deletionPolicy: Orphan` to keep them.
 - `--orphan-policy=report` (the default) only reports entities whose owner is gone. See [Operations](Operations).
+- An optional validating webhook rejects a bad spec at `kubectl apply` time, before anything reaches Ziti. See [Validation](Validation).
 - Two replicas run with leader election.
 
 ## Documentation
@@ -116,7 +117,7 @@ kubectl explain ztapp.spec     # field help, also for nested fields
 - [Role scope](Role-Scope), [Existing Ziti resources](Existing-Resources)
 - [Edge routers](Edge-Routers), [Full control](Full-Control)
 - [Sidecar tunneler](Sidecar-Tunneler), [Log in with a service account token](Service-Account-Tokens), [Use a cert-manager CA](cert-manager-CA)
-- [Conditions and reasons](Conditions-and-Reasons), [Audit a network](Audit), [Operations](Operations), [Serve plain and TLS ports](Serve-Plain-and-TLS-Ports)
+- [Conditions and reasons](Conditions-and-Reasons), [Validation](Validation), [Audit a network](Audit), [Operations](Operations), [Serve plain and TLS ports](Serve-Plain-and-TLS-Ports)
 - [Compatibility](Compatibility), [Interop with ziti-k8s-agent](Interop-with-ziti-k8s-agent)
 - Reference for every kind: [ZitiConnection](ZitiConnection), [ZitiApp](ZitiApp), [ZitiIdentity](ZitiIdentity), [ZitiAccessPolicy](ZitiAccessPolicy), [ZitiRouter](ZitiRouter), [ZitiCA](ZitiCA), [ZitiJwtSigner](ZitiJwtSigner), [ZitiTerminator](ZitiTerminator)
 
