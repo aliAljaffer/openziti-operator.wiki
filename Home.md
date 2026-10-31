@@ -12,7 +12,7 @@ It drives the Ziti Edge Management API. It does not install or run the Ziti cont
 
 This is an independent community project. It is not an official OpenZiti or NetFoundry product.
 
-**Status:** `v0.3.2`, API `v1alpha1`. Tested with Ziti controller and router v2.0.4 and Kubernetes v1.36. See [Compatibility](Compatibility).
+**Status:** `v0.4.0`, API `v1alpha1`. Tested with Ziti controller and router v2.0.4 and Kubernetes v1.36. See [Compatibility](Compatibility).
 
 ## What it does for you
 
@@ -20,6 +20,10 @@ This is an independent community project. It is not an official OpenZiti or NetF
 |---|---|
 | Publish an app so authorized people can reach it | A `ZitiApp`. The operator creates the configs, service policies, and router policies. Use `expose.selector` to derive targets and ports from labeled Kubernetes Services. |
 | Enroll or remove an identity | A `ZitiIdentity`. The operator enrolls it, writes the identity file to a Secret, renews its certificate, and reports its active sessions. |
+| Group identities for access | A `ZitiGroup`. It keeps one role attribute on its members without a Ziti group object. |
+| Define how identities log in | A `ZitiAuthPolicy`. Certificate, password, external JWT, TOTP, lockout, and identity disable. |
+| Enforce device posture | A `ZitiPostureCheck`, then `postureCheckRoles` on a policy or a `ZitiApp`. |
+| Import an existing network | `manager export` writes applyable CRs, with `Observe` as the default. |
 | Start a router on a VM or in a cluster | A `ZitiRouter`. The operator writes a ready-made `docker-compose.yml` and a Kubernetes manifest to a Secret, and reports which services the router terminates. |
 | Take over what you built by hand | `managementPolicy: Adopt` or `Observe` on the same resources. |
 | Log a workload in through a Ziti tunneler | A `ZitiSidecar`. It writes the patch that adds the tunneler, so you do not hand-write the container, identity mount, or resolver. |
@@ -41,7 +45,7 @@ kubectl -n ziti-operator-system create configmap ziti-root-ca --from-file=ca.crt
 kubectl -n ziti-operator-system create secret generic ziti-operator-credential \
   --from-literal=username=<user> --from-literal=password=<password>
 
-helm install ziti-operator oci://ghcr.io/alialjaffer/charts/ziti-operator --version 0.3.2 -n ziti-operator-system \
+helm install ziti-operator oci://ghcr.io/alialjaffer/charts/ziti-operator --version 0.4.0 -n ziti-operator-system \
   --set connection.create=true \
   --set connection.managementUrl=https://<controller>/edge/management/v1 \
   --set 'connection.hostingRouters={<router>}' \
@@ -95,6 +99,9 @@ kubectl explain ztapp.spec     # field help, also for nested fields
 | `ZitiApp` | `ztapp` | namespace | Publishes an app: configs, service, bind, router and dial policies. |
 | `ZitiIdentity` | `ztid` | namespace | Creates, adopts, or observes an identity. Enrolls it and renews its certificate. Can create the cert-manager `Certificate` for certificate login. |
 | `ZitiAccessPolicy` | `ztap` | namespace | One Dial policy and an optional edge router policy. |
+| `ZitiGroup` | `ztg` | namespace | Groups identities in one namespace under one role attribute. Ziti has no group object, so this owns no Ziti entity. |
+| `ZitiAuthPolicy` | `ztapolicy` | namespace | One Ziti auth policy: certificate, username/password, external JWT, TOTP, and lockout rules. |
+| `ZitiPostureCheck` | `ztposture` | namespace | One Ziti posture check: OS, domain, MAC, process, or MFA. |
 | `ZitiRouter` | `ztrouter` | cluster | Creates an edge router and puts its enrollment JWT and ready-made manifests in a Secret. See [Edge routers](Edge-Routers). |
 | `ZitiCA` | `ztca` | cluster | Registers a CA (for example a cert-manager CA) so certificates it issues can log in. |
 | `ZitiJwtSigner` | `ztjwt` | cluster | Trusts tokens from an issuer (your cluster) and creates the auth policy. |
@@ -115,11 +122,13 @@ kubectl explain ztapp.spec     # field help, also for nested fields
 
 - [Install](Installation), [First app](Your-First-App), [Uninstall](Uninstall)
 - [Role scope](Role-Scope), [Existing Ziti resources](Existing-Resources)
+- [Groups](Groups), [Authentication policies](Authentication-Policies), [Posture checks](Posture-Checks)
 - [Edge routers](Edge-Routers), [Full control](Full-Control)
+- [Export a network](Export), [Access report](Access-Report)
 - [Sidecar tunneler](Sidecar-Tunneler), [Log in with a service account token](Service-Account-Tokens), [Use a cert-manager CA](cert-manager-CA)
 - [Conditions and reasons](Conditions-and-Reasons), [Validation](Validation), [Audit a network](Audit), [Operations](Operations), [Serve plain and TLS ports](Serve-Plain-and-TLS-Ports)
 - [Compatibility](Compatibility), [Interop with ziti-k8s-agent](Interop-with-ziti-k8s-agent)
-- Reference for every kind: [ZitiConnection](ZitiConnection), [ZitiApp](ZitiApp), [ZitiIdentity](ZitiIdentity), [ZitiAccessPolicy](ZitiAccessPolicy), [ZitiRouter](ZitiRouter), [ZitiCA](ZitiCA), [ZitiJwtSigner](ZitiJwtSigner), [ZitiTerminator](ZitiTerminator)
+- Reference for every kind: [ZitiConnection](ZitiConnection), [ZitiApp](ZitiApp), [ZitiIdentity](ZitiIdentity), [ZitiGroup](ZitiGroup), [ZitiAuthPolicy](ZitiAuthPolicy), [ZitiPostureCheck](ZitiPostureCheck), [ZitiAccessPolicy](ZitiAccessPolicy), [ZitiRouter](ZitiRouter), [ZitiCA](ZitiCA), [ZitiJwtSigner](ZitiJwtSigner), [ZitiTerminator](ZitiTerminator)
 
 ## Contributing and security
 

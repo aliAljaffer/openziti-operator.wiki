@@ -19,6 +19,9 @@
 - [ZitiConnection](ZitiConnection)
 - [ZitiApp](ZitiApp)
 - [ZitiIdentity](ZitiIdentity)
+- [ZitiGroup](ZitiGroup)
+- [ZitiAuthPolicy](ZitiAuthPolicy)
+- [ZitiPostureCheck](ZitiPostureCheck)
 - [ZitiAccessPolicy](ZitiAccessPolicy)
 - [ZitiJwtSigner](ZitiJwtSigner)
 - [ZitiCA](ZitiCA)
@@ -29,6 +32,8 @@
 - [ZitiEdgeRouterPolicy](ZitiEdgeRouterPolicy)
 - [ZitiServiceEdgeRouterPolicy](ZitiServiceEdgeRouterPolicy)
 - [ZitiTerminator](ZitiTerminator)
+- [ZitiSidecar](ZitiSidecar)
+- [ZitiPortForward](ZitiPortForward)
 
 **Run it**
 - [Conditions and reasons](Conditions-and-Reasons)
