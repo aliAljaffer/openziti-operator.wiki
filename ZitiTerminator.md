@@ -37,6 +37,7 @@
 The API server rejects a resource that breaks one of these rules.
 
 - `spec`: service, router, and binding are immutable
+- `spec`: deletionPolicy is immutable
 
 ## Status
 
